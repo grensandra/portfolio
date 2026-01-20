@@ -1,0 +1,39 @@
+<div>
+    <h2>USERS 
+        {{#if session.isAdmin}}
+            <form style="display:inline" method="GET" action="/users/new">
+                <button type ="submit" class ="important">Add user</button>
+            </form>
+        {{/if}}</h2>
+    <div class="grid">
+        <div class ="user">
+            {{#if session.isAdmin}}
+                <table>
+                    <tr>
+                        <th>Username</th>
+                        <!--th>Password</th-->
+                        <th>Admin</th>
+                        <th>Edit/delete</th>
+                    </tr>
+                {{#each users}}
+                    <tr>
+                        <td>{{username}}</td>
+                        <!--td>{{password}}</td-->
+                        <td>{{isAdmin}} </td>
+                        <td>
+                            {{#if ../session.isAdmin}}
+                                <form style="display:inline" method="GET" action="/users/modify/{{uid}}">
+                                    <button type="submit" class="important">Edit</button>
+                                </form>
+                                <form style="display:inline" method="POST" action="/users/delete/{{uid}}">
+                                    <button type="submit" class ="important">X</button>
+                                </form>
+                            {{/if}}
+                        </td>
+                    </tr>
+                {{/each}}
+                </table>   
+            {{/if}}  
+        </div>
+    </div>
+</div>

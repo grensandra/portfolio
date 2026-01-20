@@ -1,0 +1,40 @@
+{
+  "name": "project-wdf",
+  "version": "1.0.0",
+  "description": "My book review project.",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "keywords": [
+    "Project",
+    "Node",
+    "Express",
+    "handlebars",
+    "SQLite3",
+    "Web",
+    "dev",
+    "fun",
+    "Jönköping",
+    "University"
+  ],
+  "author": "SG",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "connect-sqlite3": "^0.9.16",
+    "express": "^5.1.0",
+    "express-handlebars": "^8.0.3",
+    "express-session": "^1.18.2",
+    "sqlite3": "^5.1.7"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/grensandra/project-WDF.git"
+  },
+  "bugs": {
+    "url": "https://github.com/grensandra/project-WDF/issues"
+  },
+  "homepage": "https://github.com/grensandra/project-WDF#readme"
+}

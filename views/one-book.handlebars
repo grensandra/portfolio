@@ -1,0 +1,16 @@
+<div>
+    <h2>{{b.bname}}</h2>
+    <div class ="bookInfoGrid">
+        <p><img class ="bookImage" src="/{{b.img}}"></p>
+        <div class ="bookText">
+            <div class ="authorsName">Written by {{b.firstName}} {{b.lastName}}</a> - {{b.year}}</div>
+            <p>{{{b.desc}}}</p>
+            <br>
+            <div class ="goBack"><a href="/books">Go back to books</a></div>
+        </div>
+    </div>
+    {{#if  error}}
+        {{error}}
+    {{/if}}
+    </div>
+</div>

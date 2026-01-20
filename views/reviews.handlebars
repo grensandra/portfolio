@@ -1,0 +1,24 @@
+<div>
+    <h2>REVIEWS</h2>
+    <div class="gridReviews">
+        {{#each usersReviewsBooks}}
+            <div class ="cardReviews">
+                <img class ="booksimg"src="{{bookImg}}">
+                <div class="reviewText">
+                    <p>Reviewed by {{username}}</p>
+                    <p>{{date}}</p>
+                    <p>{{stars}}/5 &#9733;</p>
+                </div>
+            </div>
+        {{/each}}     
+    </div>
+        <div class="pagination">
+        {{#if (gt currentPage 1)}}
+            <a href="/reviews?page={{subtract currentPage 1}}"><button class="button">Previous</button></a>
+        {{/if}}
+        Page {{currentPage}} of {{totalPages}}
+        {{#if (lt currentPage totalPages)}}
+            <a href="/reviews?page={{add currentPage 1}}"><button class="button">Next</button></a>
+        {{/if}}
+    </div>
+</div>

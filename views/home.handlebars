@@ -1,0 +1,20 @@
+<div>
+    {{#if session.isLoggedIn}}
+        <h2>WELCOME {{session.un}}, 
+            {{#if session.isAdmin}} 
+                You are admin 
+            {{else}} 
+                You are a regular user
+            {{/if}}
+        </h2>     
+    {{else}}
+    <h2>WELCOME</h2>
+    {{/if}}
+    <img class="imgHome" src="img/startsida.png"><br>
+    <div class ="welcomeText">Welcome to my website. <br>
+        Here you can find your next reading project, read other people's reviews and upload your own reviews. <br>
+        I hope you will find the website useful and that you will have fun. If you have any questions, my details can be found under the contact tab. <br>
+        <strong>Happy reading!</strong>
+    </div>
+</div>
+

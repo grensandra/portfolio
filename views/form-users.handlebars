@@ -1,0 +1,38 @@
+<div>
+    {{#if user.uid}}
+        <h2>Modify user</h2>
+    {{else}}
+        <h2>New user</h2>
+    {{/if}}
+    <div>
+        {{#if user.uid}}
+            <form action="/users/modify/{{user.uid}}" method="POST" id ="userForm">
+        {{else}}
+            <form action="/users/new" method="POST" id ="userForm">
+        {{/if}}
+            <fieldset>
+                <label for ="username">Username:</label>
+                <input type="text" name="username" id="username"
+                {{#if user.username}} value="{{user.username}}" {{/if}}/>
+                <br>
+
+                <label for="password">Password:</label><br>
+                <input type="password" id="password" name="password"/>
+                <br>
+
+                <label for="isAdmin">Is Admin:</label>
+                <input type ="checkbox" name ="isAdmin" id="isAdmin"
+                    {{#if (eq user.isAdmin "y")}}checked{{/if}}/>
+                <br>
+                {{#if user.uid}}
+                    <input type="submit" value="Modify"/>
+                {{else}}
+                    <input type="submit" value="Create"/>
+                {{/if}}
+            </fieldset>
+        </form>
+        {{#if  error}}
+            {{error}}
+        {{/if}}
+    </div>
+</div>

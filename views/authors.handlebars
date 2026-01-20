@@ -1,0 +1,20 @@
+<div>
+    <h2>AUTHORS</h2>
+    <div class="grid">
+        {{#each authors}}
+            <div class ="card">
+                <img class ="authorsimg"src="{{img}}">
+                <h3>{{firstName}} <br>{{lastName}}</h3>
+            </div>
+        {{/each}}     
+    </div>
+        <div class="pagination">
+        {{#if (gt currentPage 1)}}
+            <a href="/authors?page={{subtract currentPage 1}}"><button class="button">Previous</button></a>
+        {{/if}}
+        Page {{currentPage}} of {{totalPages}}
+        {{#if (lt currentPage totalPages)}}
+            <a href="/authors?page={{add currentPage 1}}"><button class="button">Next</button></a>
+        {{/if}}
+    </div>
+</div>

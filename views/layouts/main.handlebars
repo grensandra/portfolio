@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>BookNest ~ Book reviews</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/css/style.css">
+<body>
+
+<!-- Header -->
+    <header>
+        <img src ="/img/logo.png">
+    </header>
+</head>
+<!-- Navigation Bar -->
+<div class="navbar">
+  <div class="menu">
+    <a href="/">Home</a>
+    <a href="/authors">Authors</a>
+    <a href="/books">Books</a>
+    <a href="/reviews">Reviews</a>
+    <a href="/contact">Contact</a>
+    {{#if session.isAdmin}}
+      <a href="/users">User Managment</a>
+    {{/if}}
+  </div>
+
+  {{#if session.isLoggedIn}}
+    <div class="loginMenu">
+      <a href="/logout">Logout</a>
+    </div>
+    {{else}}
+    <div class="loginMenu">
+      <a href="/login">Login</a>
+    </div>
+  {{/if}}
+
+</div>
+
+  <div class="navbarMobile">
+    <button class="dropdownButton">Menu</button>
+    <div class="dropdownContent">
+      <a href="/">Home</a>
+      <a href="/authors">Authors</a>
+      <a href="/books">Books</a>
+      <a href="/reviews">Reviews</a>
+      <a href="/contact">Contact</a>
+      {{#if session.isAdmin}}
+        <a href="/users">User Managment</a>
+      {{/if}}
+    </div>
+  </div>
+
+  <div class="loginMobileMenu">
+    {{#if session.isLoggedIn}}
+      <div class="loginMenu">
+        <a href="/logout">Logout</a>
+      </div>
+    {{else}}
+      <div class="loginMenu">
+        <a href="/login">Login</a>
+      </div>
+    {{/if}}
+  </div>
+
+<div class="row">
+    <div class="side">
+      <h2>ABOUT ME</h2>
+      <div class="photoMe">
+        <img src="/img/bild.jpg">
+      </div>
+      <div class="aboutMeText"><br>
+        My name is Sandra Gren and i am the creator of this website.
+        <h3>Why did i do this website?</h3>
+        It is a part of my education and i choosed to do it about books because I read alot of books, I really enjoy reading.
+      </div>
+    </div>
+  <div class="main">
+    {{{body}}}
+  </div>
+</div>
+</body>
+<!-- Footer -->
+<footer>
+  <h3>&copy; SG 2025</h3>
+</footer>
+
+</html>
+
+
+

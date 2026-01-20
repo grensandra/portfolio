@@ -1,0 +1,51 @@
+<div>
+    {{#if b.bid}}
+        <h2>Modify book</h2>
+    {{else}}
+        <h2>New book</h2>
+    {{/if}}
+    <div>
+        {{#if b.bid}}
+            <form action="/books/modify/{{b.bid}}" method="POST" id ="bookForm">
+        {{else}}
+            <form action="/books/new" method="POST" id ="bookForm">
+        {{/if}}
+            <fieldset>
+                <label for ="name">Book name:</label>
+                <input type="text" name="bname" id="bname"
+                {{#if b.bname}} value="{{b.bname}}" {{/if}}
+                />
+                <br>
+                <label for="aid">Author:</label><br>
+                <select name ="aid" id ="aid" required>
+                    {{#each authors}}
+                        <option value="{{aid}}"
+                        {{#if (eq aid ../selectedAid)}} selected{{/if}}>
+                            {{firstName}} {{lastName}}
+                        </option>
+                    {{/each}}
+                </select>
+                <br><br>
+                <label for ="year" name="year">Year:</label>
+                <input type="number" name="year" id="year"
+                    {{#if b.year}} value="{{b.year}}" {{/if}}/>
+                <br><br>
+                <label for="desc">Description:</label><br>
+                <textarea name="desc" id="desc" rows="4" cols="40">{{#if b.desc}}{{b.desc}}{{/if}}</textarea>
+                <br>
+                <label for="imgurl">URL:</label>
+                <input type="text" name="img" id="img"
+                {{#if b.img}} value ="{{b.img}}" {{/if}} />
+                <br>
+                {{#if b.bid}}
+                    <input type="submit" value="Modify"/>
+                {{else}}
+                    <input type="submit" value="Create"/>
+                {{/if}}
+            </fieldset>
+        </form>
+        {{#if  error}}
+            {{error}}
+        {{/if}}
+    </div>
+</div>

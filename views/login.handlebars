@@ -1,0 +1,20 @@
+<div>
+    <h2>LOGIN</h2>
+    <div class="login">
+        <form action="/login" method="post"> 
+            <label for="username">Username: <br></label>
+            <input type="text" id="username" name="un"><br/> 
+            
+            <label for="password">Password: <br></label>
+            <input type="password" id="password" name="pw"><br/> 
+
+            <input type="submit" class="loginbtn" value="Login">
+        </form>
+    </div>
+
+    {{#if error}}
+        <div class ="error">{{error}}</div>
+    {{/if}}
+</div>
+
+
